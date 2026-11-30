@@ -28,7 +28,7 @@
     gtmShort:'市場参入・BD',researchShort:'市場調査・戦略',growthShort:'グロース・収益化',
     instructions:'関心のある領域を選ぶと、その視点で実績を表示します。',filtered:'選択した専門領域の取り組みを表示しています。詳しく見ると、同じ経験の別の側面も確認できます。',count:n=>`${n}件の経験`,
     details:'詳しく見る',roleDetails:'職務と成果を見る',full:'全体を見る',close:'閉じる ×',journey:'これまでのキャリア',order:'新しい順に表示 / 主な職務経験 8件',
-    note:'myGorilla GmbHは業務提携パートナーとしての活動です。DeNA・Ipsos・環境経営戦略総研の一部の役割名は、正式な人事職位ではなく担当業務を示します。',
+    note:'myGorilla GmbHは業務提携パートナーとしての活動です。株式会社ディー・エヌ・エー、イプソス株式会社、株式会社環境経営戦略総研の一部の役割名は、正式な人事職位ではなく担当業務を示します。',
     position:'職務と成果',lens:'この経験を読む視点',jump:'この経験を時系列で確認する：',timeline:'経歴一覧で見る'
   };
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));

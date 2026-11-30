@@ -11,15 +11,17 @@ const translations = new Map([
   ['メニュー', 'Menu'],
   ['実績', 'Work'],
   ['キャリア', 'Career'],
+  ['強み', 'Strengths'],
   ['経験を、ふたつの視点から。', 'Explore my experience from two perspectives.'],
   ['主な職務経験を新しい順にご紹介します。', 'Explore my core experience, most recent first.'],
   ['プロダクト', 'Products'],
+  ['市場と言語', 'Markets & languages'],
   ['コンテンツ', 'Content'],
   ['市場を越えて、', 'Across markets,'],
   ['成長を', 'driving '],
   ['つくる。', 'growth.'],
   ['市場調査・越境B2B事業開発に15年以上従事。日本・中国・台湾・欧州を横断し、消費者ブランドの市場参入、顧客・パートナー開拓、調達支援からグロース施策まで推進します。', 'I bring more than 15 years of experience in market research and cross-border B2B development. Across Japan, China, Taiwan, and Europe, I help consumer brands enter new markets, build client and partner relationships, support sourcing, and drive growth.'],
-  ['実績を見る', 'Explore my work'],
+  ['強みを見る', 'Explore my strengths'],
   ['月間動画再生数', 'Monthly video views'],
   ['C CHANNEL 中国市場｜3か月で目標の200%', 'C CHANNEL China | 200% of target in 3 months'],
   ['ページビュー', 'Page views'],
@@ -116,7 +118,7 @@ const attributes = new Map([
   ['KIKU AIRI — トップへ', 'KIKU AIRI — back to top'],
   ['メニューを開く', 'Open menu'],
   ['メインナビゲーション', 'Main navigation'],
-  ['三つの経路が合流し、成長へと伸びるシンボル。日本・中国・欧州をつなぐ。市場インテリジェンス、GTM、パートナーシップ、グロースとプロダクトの経験を、洞察から戦略、実行へ。', 'Illustration showing market intelligence, GTM, partnerships, and growth and product work connecting Japan, China, and Europe, from insight to execution.'],
+  ['市場洞察、国際GTM、グロースの三つの領域を、ひとつの道筋でつなぐ図。', 'A visual path connecting market intelligence, international GTM, and growth.'],
   ['実績一覧', 'Selected work index'],
   ['Prismew for Notion の画面ギャラリー', 'Prismew for Notion screen gallery'],
   ['ライトテーマのプリセットを選ぶ Prismew for Notion の画面', 'Prismew for Notion screen showing light theme presets'],
@@ -166,7 +168,7 @@ for (const [source, english] of translations) {
   }
 }
 html = html.replace('<html lang="ja">', '<html lang="en">');
-html = html.replace('src="assets/market-connections.svg"', 'src="assets/market-connections-en.svg"');
+html = html.replace('src="assets/hero-market-path.svg"', 'src="assets/hero-market-path-en.svg"');
 html = html.replace('AIRI KIKU / INTERNATIONAL GROWTH &amp; GTM', 'INTERNATIONAL GROWTH &amp; GTM');
 html = html.replace('<h2>自分でも、<em>つくる。</em>', '<h2>I also <em>build.</em>');
 html = html.replace('<a href="index.html" lang="ja" aria-current="page" aria-label="日本語（現在の言語）">JP</a>\n<a href="en.html" lang="en" aria-label="Switch to English">EN</a>', '<a href="index.html" lang="ja" aria-label="Switch to Japanese">JP</a>\n<a href="en.html" lang="en" aria-current="page" aria-label="English (current language)">EN</a>');
@@ -187,11 +189,13 @@ const leftover = [...html.matchAll(/>([^<>]*[\u3040-\u30ff\u3400-\u9fff][^<>]*)<
   .filter(text => text !== '小'); // The Xiaohongshu icon uses its original brand mark.
 if (leftover.length) throw new Error(`Untranslated content:\n${[...new Set(leftover)].join('\n')}`);
 
-const svg = readFileSync(join(root, 'assets/market-connections.svg'), 'utf8')
-  .replace('市場を読み解く', 'Read the market')
-  .replace('市場参入を設計する', 'Design market entry')
-  .replace('人と事業をつなぐ', 'Connect people &amp; business')
-  .replace('成長と体験を磨く', 'Improve growth &amp; UX');
-writeFileSync(join(root, 'assets/market-connections-en.svg'), svg);
+const svg = readFileSync(join(root, 'assets/hero-market-path.svg'), 'utf8')
+  .replace('市場を読む、市場に入る、成長をつくる', 'Read the market, enter the market, build growth')
+  .replace('折り重なる三つの面を一本の赤い道筋が横断する。市場洞察から国際GTM、グロースまでの実行を表す。', 'A red path crosses three folded panels, representing market intelligence, international GTM, and growth.')
+  .replace('市場を読む', 'READ THE MARKET')
+  .replace('市場に入る', 'ENTER THE MARKET')
+  .replace('成長をつくる', 'BUILD GROWTH')
+  .replaceAll('class="jp"', 'class="en-stage"');
+writeFileSync(join(root, 'assets/hero-market-path-en.svg'), svg);
 writeFileSync(join(root, 'en.html'), html);
-console.log('Built en.html and assets/market-connections-en.svg');
+console.log('Built en.html and assets/hero-market-path-en.svg');

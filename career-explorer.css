@@ -2,7 +2,7 @@
 .career-explorer{padding-block:70px;scroll-margin-top:24px;--ce-white:#fcfaf5}
 .career-explorer [hidden]{display:none!important}
 .ce-heading{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:60px;margin-bottom:32px}
-.ce-heading h2{font:800 clamp(28px,3.5vw,46px)/1.5 var(--serif);letter-spacing:-.04em}
+.ce-heading h2{font:700 clamp(28px,3.5vw,46px)/1.5 var(--serif);letter-spacing:-.04em}
 .ce-heading p{font-size:14px;color:var(--muted);line-height:1.9}
 .ce-view-tabs{display:flex;border-bottom:1px solid var(--rule);gap:28px}
 .ce-view-tabs button{padding:16px 3px;background:none;position:relative;text-align:left;min-height:64px}
