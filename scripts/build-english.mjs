@@ -179,6 +179,8 @@ html = html.replace(/\b(alt|aria-label|data-gallery-alt|content)="([^"]*)"/g, (m
   return attributes.has(value) ? `${name}="${attributes.get(value)}"` : match;
 });
 html = html.replace(/^[\t ]+$/gm, '');
+html = html.replace(/<section class="hub" id="content-intelligence-hub"[\s\S]*?<\/section>/,
+  readFileSync(join(root, 'scripts/content-hub-section.en.html'), 'utf8').trim());
 
 const leftover = [...html.matchAll(/>([^<>]*[\u3040-\u30ff\u3400-\u9fff][^<>]*)<|\b(?:alt|aria-label|data-gallery-alt|content)="([^"]*[\u3040-\u30ff\u3400-\u9fff][^"]*)"/g)]
   .map(match => (match[1] ?? match[2]).trim())
