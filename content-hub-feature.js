@@ -3,6 +3,7 @@
   if (!root) return;
 
   const asset = 'assets/content-hub/feature/';
+  const previewAsset = 'assets/content-hub/preview/';
   const data = {
     ja: {
       search: {title:'アカウントの規模を超えて、注目すべき企画を探す。',description:'検索結果から再生数と登録者数などを比較し、規模の小さなチャンネルで伸びた動画も見つけます。気になる動画はライブラリに保存し、後から詳しく調べられます。',image:'search-analysis.png',alt:'Bilibiliの検索結果を分析し、再生数と登録者数を比べる画面',caption:'検索結果を比較し、動画をライブラリへ保存。'},
@@ -32,6 +33,21 @@
   const dialog = root.querySelector('#image-dialog');
   let current = 'search';
   let example = 0;
+  const previewSrc = filename => previewAsset + filename.replace(/\.png$/, '.jpg');
+  const preloads = [];
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    for (const feature of Object.values(features)) {
+      for (const screenshot of feature.images || [feature]) {
+        const preload = new Image();
+        preload.src = previewSrc(screenshot.image);
+        preloads.push(preload);
+      }
+    }
+  }, {rootMargin:'1200px'});
+  observer.observe(root);
 
   function render() {
     const feature = features[current];
@@ -39,7 +55,7 @@
     title.textContent = feature.title;
     description.textContent = feature.description;
     counter.textContent = `${tabs.findIndex(tab => tab.dataset.tab === current) + 1} / ${tabs.length}`;
-    image.src = asset + shown.image;
+    image.src = previewSrc(shown.image);
     image.alt = shown.alt;
     caption.textContent = shown.caption;
     switcher.classList.toggle('visible', Boolean(feature.images));
@@ -62,7 +78,9 @@
   function openDialog() {
     root.querySelector('#dialog-title').textContent = features[current].title;
     const expanded = root.querySelector('#dialog-image');
-    expanded.src = image.src;
+    const feature = features[current];
+    const shown = feature.images ? feature.images[example] : feature;
+    expanded.src = asset + shown.image;
     expanded.alt = image.alt;
     dialog.showModal();
   }
